@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Wiki</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="logo">
+                    <h1>STAR WIKI</h1>
+                </div>
+                <div class="nav-controls">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Buscar...">
+                        <button id="searchBtn">🔍</button>
+                    </div>
+                    <button class="login-btn">Login</button>
+                </div>
+            </div>
+        </nav>
+        <b>
+            <div class="subtitle">STAR WIKI WEBSITE</div>
+        </b>
+    </header>
+
+    <main>
+        <!-- Carrossel -->
+        <section class="carousel-section">
+            <div class="carousel-container">
+                <button class="carousel-btn prev" id="prevBtn">‹</button>
+                <div class="carousel-slide active">
+                    <div class="carousel-content">
+                        <h2>STAR WARS UNIVERSE:<br>THE REDEMPTION</h2>
+                        <p class="tagline">May the force be with you.</p>
+                    </div>
+                    <img src="/img/Death Star.jpg" alt="Death Star">
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-content">
+                        <h2>THE MANDALORIAN:<br>A NEW ERA</h2>
+                        <p class="tagline">Esse é o caminho.</p>
+                    </div>
+                    <img src="/img/Mandaloriano.jpg" alt="Mandalorian">
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-content">
+                        <h2>THE FORCE AWAKENS:<br>NEW GENERATION</h2>
+                        <p class="tagline">A saga continua.</p>
+                    </div>
+                    <img src="/img/Naves.jpg" alt="Star Wars">
+                </div>
+                <button class="carousel-btn next" id="nextBtn">›</button>
+            </div>
+            <div class="carousel-indicators" id="indicators"></div>
+        </section>
+
+        <!-- Categorias estilo Disney+ -->
+        <section class="categories">
+            <div class="category-row">
+                <div class="category-header">
+                    <h3>Sabres</h3>
+                    <a href="sabres.html" class="view-more">Ver mais ›</a>
+                </div>
+                <div class="cards-container" id="sabresCards"></div>
+            </div>
+
+            <div class="category-row">
+                <div class="category-header">
+                    <h3>Personagens</h3>
+                    <a href="personagens.html" class="view-more">Ver mais ›</a>
+                </div>
+                <div class="cards-container" id="personagensCards"></div>
+            </div>
+
+            <div class="category-row">
+                <div class="category-header">
+                    <h3>Filmes</h3>
+                    <a href="filmes.html" class="view-more">Ver mais ›</a>
+                </div>
+                <div class="cards-container" id="filmesCards"></div>
+            </div>
+
+            <div class="category-row">
+                <div class="category-header">
+                    <h3>Naves</h3>
+                    <a href="naves.html" class="view-more">Ver mais ›</a>
+                </div>
+                <div class="cards-container" id="navesCards"></div>
+            </div>
+
+            <div class="category-row">
+                <div class="category-header">
+                    <h3>Planetas</h3>
+                    <a href="planetas.html" class="view-more">Ver mais ›</a>
+                </div>
+                <div class="cards-container" id="planetasCards"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Star Wars Wiki © 2024 | May the Force be with you</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

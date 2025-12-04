@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca - Star Wars Wiki</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>STAR WIKI</h1>
+                    </a>
+                </div>
+                <div class="nav-controls">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Buscar...">
+                        <button id="searchBtn">🔍</button>
+                    </div>
+                    <button class="login-btn">Login</button>
+                </div>
+            </div>
+        </nav>
+        <div class="subtitle">STAR WARS WIKIPEDIA</div>
+    </header>
+
+    <main>
+        <div class="detail-page">
+            <a href="index.html" class="back-btn">← Voltar ao Início</a>
+            
+            <h1 style="margin: 2rem 0;">Resultados para: <span id="searchQuery" style="color: #ffee10;"></span></h1>
+            
+            <div class="cards-container" id="searchResults">
+                <!-- Resultados serão carregados pelo JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Star Wars Wiki © 2024 | May the Force be with you</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

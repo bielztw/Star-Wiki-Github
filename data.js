@@ -174,7 +174,7 @@ const starWarsData = {
             name: "Rey",
             type: "Jedi",
             description: "Poderosa usuária da Força que se tornou a última Jedi. Neta do Imperador Palpatine que escolheu o lado da luz.",
-            image: "/img/Rey icon.png",
+            image: "/img/Rey Icon.png",
             species: "Humano",
             homeworld: "Jakku",
             affiliation: "Resistência, Ordem Jedi",

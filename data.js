@@ -44,6 +44,61 @@ const starWarsData = {
             color: "Verde",
             crystal: "Cristal Kyber",
             origin: "Construído por Yoda"
+        },
+        {
+            id: 5,
+            name: "Lightsaber de Obi-Wan Kenobi",
+            type: "Sabre de Luz Azul",
+            description: "O elegante sabre azul do Mestre Jedi Obi-Wan Kenobi, símbolo de sabedoria e habilidade em combate.",
+            image: "/img/Memerson.png",
+            owner: "Obi-Wan Kenobi",
+            color: "Azul",
+            crystal: "Cristal Kyber",
+            origin: "Construído por Obi-Wan"
+        },
+        {
+            id: 6,
+            name: "Lightsaber de Rey",
+            type: "Sabre de Luz Amarelo",
+            description: "O único sabre amarelo da nova trilogia, construído por Rey após sua jornada Jedi.",
+            image: "/img/Rey.png",
+            owner: "Rey Skywalker",
+            color: "Amarelo",
+            crystal: "Cristal Kyber",
+            origin: "Construído por Rey"
+        },
+        {
+            id: 7,
+            name: "Lightsaber de Kylo Ren",
+            type: "Sabre de Luz Vermelho Instável",
+            description: "Sabre vermelho com lâminas cruzadas, refletindo a natureza instável de seu cristal rachado.",
+            image: "/img/Kylo.jpg",
+            owner: "Kylo Ren",
+            color: "Vermelho",
+            crystal: "Cristal Kyber Rachado",
+            origin: "Construído por Kylo Ren"
+        },
+        {
+            id: 8,
+            name: "Lightsaber de Ahsoka Tano",
+            type: "Sabres de Luz Brancos Duplos",
+            description: "Par único de sabres brancos empunhados por Ahsoka Tano, purificados do Lado Sombrio.",
+            image: "/img/Ahsoka.png",
+            owner: "Ahsoka Tano",
+            color: "Branco",
+            crystal: "Cristais Kyber Purificados",
+            origin: "Construídos por Ahsoka"
+        },
+        {
+            id: 9,
+            name: "Lightsaber de Darth Maul",
+            type: "Sabre de Luz Vermelho Duplo",
+            description: "O icônico sabre de lâmina dupla do Sith Darth Maul, arma mortal e intimidadora.",
+            image: "/img/Maul.jpg",
+            owner: "Darth Maul",
+            color: "Vermelho",
+            crystal: "Cristais Kyber Sintéticos",
+            origin: "Construído por Darth Maul"
         }
     ],
     
@@ -53,7 +108,7 @@ const starWarsData = {
             name: "Luke Skywalker",
             type: "Jedi",
             description: "O lendário Jedi que trouxe equilíbrio à Força e redimiu seu pai, Darth Vader. Luke é filho de Anakin Skywalker e Padmé Amidala.",
-            image: "/img/Luke Sabre.jpg",
+            image: "/img/Luke Icon.jpg",
             species: "Humano",
             homeworld: "Tatooine",
             affiliation: "Aliança Rebelde, Nova Ordem Jedi",
@@ -91,6 +146,61 @@ const starWarsData = {
             homeworld: "Corellia",
             affiliation: "Aliança Rebelde",
             weapon: "DL-44 Blaster"
+        },
+        {
+            id: 5,
+            name: "Yoda",
+            type: "Grão-Mestre Jedi",
+            description: "O sábio e poderoso Grão-Mestre Jedi, com mais de 900 anos de idade e conhecimento profundo da Força.",
+            image: "/img/Yoda.jpg",
+            species: "Desconhecida",
+            homeworld: "Desconhecido",
+            affiliation: "Ordem Jedi",
+            weapon: "Lightsaber Verde"
+        },
+        {
+            id: 6,
+            name: "Obi-Wan Kenobi",
+            type: "Mestre Jedi",
+            description: "Mestre Jedi lendário, mentor de Anakin e Luke Skywalker. Guardião da esperança durante os tempos sombrios.",
+            image: "/img/Obi.jpg",
+            species: "Humano",
+            homeworld: "Stewjon",
+            affiliation: "Ordem Jedi",
+            weapon: "Lightsaber Azul"
+        },
+        {
+            id: 7,
+            name: "Rey",
+            type: "Jedi",
+            description: "Poderosa usuária da Força que se tornou a última Jedi. Neta do Imperador Palpatine que escolheu o lado da luz.",
+            image: "/img/Rey icon.png",
+            species: "Humano",
+            homeworld: "Jakku",
+            affiliation: "Resistência, Ordem Jedi",
+            weapon: "Lightsaber Amarelo"
+        },
+        {
+            id: 8,
+            name: "Kylo Ren",
+            type: "Cavaleiro de Ren",
+            description: "Ben Solo, filho de Han e Leia, seduzido pelo Lado Sombrio. Líder dos Cavaleiros de Ren antes de sua redenção.",
+            image: "/img/Kylo R.png",
+            species: "Humano",
+            homeworld: "Chandrila",
+            affiliation: "Primeira Ordem, Cavaleiros de Ren",
+            weapon: "Lightsaber Vermelho Instável"
+        },
+        {
+            id: 9,
+            name: "Ahsoka Tano",
+            type: "Ex-Jedi",
+            description: "Padawan de Anakin Skywalker que deixou a Ordem Jedi. Guerreira habilidosa e sábia que luta pela justiça.",
+            image: "/img/ahsoka icon.png",
+            species: "Togruta",
+            homeworld: "Shili",
+            affiliation: "Aliança Rebelde",
+            weapon: "Lightsabers Brancos Duplos"
         }
     ],
     
@@ -108,14 +218,14 @@ const starWarsData = {
         },
         {
             id: 2,
-            name: "A vingança dos Sith",
-            type: "Episódio III",
-            description: "É o filme em que o Jedi Anakin é enganado pelo vilão Palpatine, se volta contra os Jedi, vira Darth Vader e marca o começo do Império que domina a galáxia.",
-            image: "/img/A vingança.png",
-            director: "George Lucas",
-            year: "2005",
-            duration: "140 min",
-            rating: "7.6/10"
+            name: "O Império Contra-Ataca",
+            type: "Episódio V",
+            description: "Considerado por muitos o melhor filme da saga. Luke treina com Yoda enquanto Han e Leia fogem do Império.",
+            image: "/img/O imperio.jpg",
+            director: "Irvin Kershner",
+            year: "1980",
+            duration: "124 min",
+            rating: "9.7/10"
         },
         {
             id: 3,
@@ -138,6 +248,61 @@ const starWarsData = {
             year: "1999",
             duration: "136 min",
             rating: "8.5/10"
+        },
+        {
+            id: 5,
+            name: "Ataque dos Clones",
+            type: "Episódio II",
+            description: "Anakin Skywalker cresce como Padawan enquanto a galáxia se aproxima da guerra. Início do romance com Padmé.",
+            image: "/img/Clones.png",
+            director: "George Lucas",
+            year: "2002",
+            duration: "142 min",
+            rating: "8.3/10"
+        },
+        {
+            id: 6,
+            name: "A Vingança dos Sith",
+            type: "Episódio III",
+            description: "A transformação trágica de Anakin em Darth Vader e o fim da República. O filme mais sombrio da saga.",
+            image: "/img/A vingança.png",
+            director: "George Lucas",
+            year: "2005",
+            duration: "140 min",
+            rating: "9.0/10"
+        },
+        {
+            id: 7,
+            name: "O Despertar da Força",
+            type: "Episódio VII",
+            description: "Uma nova geração de heróis emerge 30 anos após a queda do Império. Rey descobre seus poderes.",
+            image: "/img/Despertar.png",
+            director: "J.J. Abrams",
+            year: "2015",
+            duration: "138 min",
+            rating: "8.8/10"
+        },
+        {
+            id: 8,
+            name: "Os Últimos Jedi",
+            type: "Episódio VIII",
+            description: "Rey busca treinamento com Luke Skywalker enquanto a Resistência luta contra a Primeira Ordem.",
+            image: "/img/Ultimos.png",
+            director: "Rian Johnson",
+            year: "2017",
+            duration: "152 min",
+            rating: "8.5/10"
+        },
+        {
+            id: 9,
+            name: "A Ascensão Skywalker",
+            type: "Episódio IX",
+            description: "A conclusão épica da saga Skywalker. Rey enfrenta seu destino e o retorno do Imperador.",
+            image: "/img/Ascensão.png",
+            director: "J.J. Abrams",
+            year: "2019",
+            duration: "142 min",
+            rating: "8.2/10"
         }
     ],
     
@@ -185,6 +350,61 @@ const starWarsData = {
             length: "1600 metros",
             crew: "37000",
             speed: "975 km/h"
+        },
+        {
+            id: 5,
+            name: "Slave I",
+            type: "Patrulha de Ataque Firespray-31",
+            description: "A nave pessoal de Boba Fett, conhecida por sua forma única e arsenal letal.",
+            image: "/img/Slave.png",
+            class: "Patrulha",
+            length: "21.5 metros",
+            crew: "1",
+            speed: "1000 km/h"
+        },
+        {
+            id: 6,
+            name: "A-Wing Fighter",
+            type: "Interceptador RZ-1",
+            description: "O caça mais rápido da Aliança Rebelde, usado para missões de reconhecimento e interceptação.",
+            image: "/img/A-W.png",
+            class: "Interceptador",
+            length: "9.6 metros",
+            crew: "1",
+            speed: "1300 km/h"
+        },
+        {
+            id: 7,
+            name: "B-Wing Fighter",
+            type: "Bombardeiro A/SF-01",
+            description: "Poderoso bombardeiro da Aliança, projetado para destruir grandes naves capitais.",
+            image: "/img/B-W.jpeg",
+            class: "Bombardeiro",
+            length: "16.9 metros",
+            crew: "1",
+            speed: "950 km/h"
+        },
+        {
+            id: 8,
+            name: "Naboo Starfighter",
+            type: "Caça Estelar N-1",
+            description: "Elegante caça de Naboo, pilotado pelo jovem Anakin na Batalha de Naboo.",
+            image: "/img/nabo.png",
+            class: "Caça Estelar",
+            length: "11 metros",
+            crew: "1 + 1 droide",
+            speed: "1100 km/h"
+        },
+        {
+            id: 9,
+            name: "Razor Crest",
+            type: "Caçador de Recompensas",
+            description: "A icônica nave do Mandaloriano, lar de Din Djarin e Grogu durante suas aventuras.",
+            image: "/img/razor.jpg",
+            class: "Gunship",
+            length: "20 metros",
+            crew: "1-2",
+            speed: "900 km/h"
         }
     ],
     
@@ -232,6 +452,61 @@ const starWarsData = {
             terrain: "Floresta",
             population: "30 milhões Ewoks",
             system: "Sistema Endor"
+        },
+        {
+            id: 5,
+            name: "Naboo",
+            type: "Planeta Temperado",
+            description: "Belo planeta natal da Rainha Amidala, conhecido por suas cidades elegantes e paisagens exuberantes.",
+            image: "/img/naboo.png",
+            climate: "Temperado",
+            terrain: "Planícies, Pântanos, Oceanos",
+            population: "4.5 bilhões",
+            system: "Sistema Naboo"
+        },
+        {
+            id: 6,
+            name: "Mustafar",
+            type: "Planeta Vulcânico",
+            description: "Mundo infernal de lava onde Anakin foi derrotado por Obi-Wan e transformou-se em Darth Vader.",
+            image: "/img/Mustafar.png",
+            climate: "Quente",
+            terrain: "Vulcões, Rios de Lava",
+            population: "20.000",
+            system: "Sistema Mustafar"
+        },
+        {
+            id: 7,
+            name: "Dagobah",
+            type: "Planeta Pantanoso",
+            description: "Mundo pantanoso remoto onde Yoda viveu exilado e treinou Luke Skywalker.",
+            image: "/img/Dago.png",
+            climate: "Úmido",
+            terrain: "Pântanos, Florestas",
+            population: "Desconhecido",
+            system: "Sistema Dagobah"
+        },
+        {
+            id: 8,
+            name: "Jakku",
+            type: "Planeta Desértico",
+            description: "Mundo desértico onde Rey cresceu como sucateira, repleto de destroços da guerra civil galáctica.",
+            image: "/img/Jakku.png",
+            climate: "Árido",
+            terrain: "Deserto",
+            population: "Desconhecido",
+            system: "Sistema Jakku"
+        },
+        {
+            id: 9,
+            name: "Kamino",
+            type: "Planeta Oceânico",
+            description: "Mundo aquático lar dos Kaminoanos, onde o exército clone foi criado em segredo.",
+            image: "/img/Kamino.png",
+            climate: "Tempestuoso",
+            terrain: "Oceano",
+            population: "1 bilhão",
+            system: "Sistema Kamino"
         }
     ]
 };

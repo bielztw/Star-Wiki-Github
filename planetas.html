@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planetas - Star Wiki</title>
+    <title>Planetas - Star Wars Wiki</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,22 +11,27 @@
         <nav class="navbar">
             <div class="nav-content">
                 <div class="logo">
-                    <a href="index.html" style="text-decoration: none; color: inherit;">
-                        <h1>STAR WIKI</h1>
+                    <a href="index.html">
+                        <img src="logo.svg" alt="Star Wiki Logo" class="logo-img">
                     </a>
                 </div>
                 <div class="nav-controls">
                     <div class="search-container">
                         <input type="text" id="searchInput" placeholder="Buscar...">
-                        <button id="searchBtn">🔍</button>
+                        <button id="searchBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                        </button>
                     </div>
-                    <button class="login-btn">Login</button>
+                    <button class="login-btn" id="loginBtn">Login</button>
                 </div>
             </div>
         </nav>
-        <b>
-            <div class="subtitle">STAR WIKI WEBSITE</div>
-        </b>
+        <div class="subtitle">
+            <span class="subtitle-highlight">STAR WIKI</span> WEBSITE
+        </div>
     </header>
 
     <main>
@@ -38,15 +43,58 @@
                 Explore os mundos fascinantes do universo Star Wars
             </p>
             
-            <div class="cards-container" id="categoryItems">
-                <!-- Conteúdo será carregado pelo JavaScript -->
-            </div>
+            <div class="cards-container" id="categoryItems"></div>
         </div>
     </main>
 
     <footer>
-        <p>Star Wiki © 2025 | May the Force be with you. Gaboia:D</p>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.svg" alt="Star Wiki Logo" class="footer-logo-img">
+            </div>
+            <div class="footer-sections">
+                <div class="footer-column">
+                    <h4>Informações</h4>
+                    <ul>
+                        <li><a href="#">Nossos direitos</a></li>
+                        <li><a href="#">Informações</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Entre em contato</h4>
+                    <p>Precisa de alguma informação ou nos dar ideia ou sugestão?</p>
+                    <p class="footer-email">Mande para nosso E-mail:<br><strong>starwiki@gmail.com</strong></p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Star Wiki.</p>
+        </div>
     </footer>
+
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <button class="close-modal" id="closeModal">×</button>
+            <div class="login-header">
+                <img src="logo.svg" alt="Star Wiki Logo" class="login-logo">
+                <h2>Bem-vindo de volta!</h2>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label>EMAIL OU USUÁRIO</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>SENHA</label>
+                    <input type="password" required>
+                </div>
+                <a href="#" class="forgot-password">Esqueceu sua senha?</a>
+                <button type="submit" class="login-submit">Entrar</button>
+                <p class="register-link">Não tem uma conta? <a href="#">Registre-se</a></p>
+            </form>
+        </div>
+    </div>
 
     <script src="data.js"></script>
     <script src="script.js"></script>

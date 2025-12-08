@@ -67,7 +67,7 @@ if (document.getElementById('indicators')) {
 }
 
 // Renderizar Cards
-function renderCards(category, containerId, limit = 4) {
+function renderCards(category, containerId, limit = 9) {
     const container = document.getElementById(containerId);
     if (!container) return;
     
@@ -373,4 +373,44 @@ document.addEventListener('DOMContentLoaded', () => {
                path.includes('planetas.html')) {
         renderCategoryPage();
     }
+    
+    // Inicializar modal de login
+    initLoginModal();
 });
+
+// Sistema de Login Modal
+function initLoginModal() {
+    const loginBtn = document.getElementById('loginBtn');
+    const loginModal = document.getElementById('loginModal');
+    const closeModal = document.getElementById('closeModal');
+    const loginForm = document.getElementById('loginForm');
+    
+    if (!loginBtn || !loginModal) return;
+    
+    loginBtn.addEventListener('click', () => {
+        loginModal.classList.add('active');
+    });
+    
+    closeModal?.addEventListener('click', () => {
+        loginModal.classList.remove('active');
+    });
+    
+    loginModal.addEventListener('click', (e) => {
+        if (e.target === loginModal) {
+            loginModal.classList.remove('active');
+        }
+    });
+    
+    loginForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Login funcional! Em produção, aqui seria feita a autenticação.');
+        loginModal.classList.remove('active');
+    });
+    
+    // Fechar modal com ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && loginModal.classList.contains('active')) {
+            loginModal.classList.remove('active');
+        }
+    });
+}

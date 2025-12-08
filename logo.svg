@@ -1,0 +1,21 @@
+<svg width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- STAR text -->
+  <text x="10" y="25" font-family="Arial Black, sans-serif" font-size="20" font-weight="900" fill="#fff" stroke="#ffee10" stroke-width="1">STAR</text>
+  
+  <!-- WIKI text -->
+  <text x="10" y="48" font-family="Arial Black, sans-serif" font-size="20" font-weight="900" fill="#fff" stroke="#ffee10" stroke-width="1">WIKI</text>
+  
+  <!-- Glow effect -->
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Star icon -->
+  <polygon points="100,10 103,18 112,18 105,23 108,31 100,26 92,31 95,23 88,18 97,18" fill="#ffee10" filter="url(#glow)"/>
+</svg>

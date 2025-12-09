@@ -110,7 +110,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-logo">
-                <img src="logo.svg" alt="Star Wiki Logo" class="footer-logo-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Star_Wars_Logo.svg/320px-Star_Wars_Logo.svg.png" alt="Star Wiki Logo" class="footer-logo-img">
             </div>
             <div class="footer-sections">
                 <div class="footer-column">
@@ -124,7 +124,7 @@
                 <div class="footer-column">
                     <h4>Entre em contato</h4>
                     <p>Precisa de alguma informação ou nos dar ideia ou sugestão?</p>
-                    <p class="footer-email">Mande para nosso E-mail:<br><strong>starwiki@gmail.com</strong></p>
+                    <p class="footer-email">mande para nosso E-mail:<br><strong>starwiki@gmail.com</strong></p>
                 </div>
             </div>
         </div>
@@ -138,7 +138,7 @@
         <div class="login-container">
             <button class="close-modal" id="closeModal">×</button>
             <div class="login-header">
-                <img src="logo.svg" alt="Star Wiki Logo" class="login-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Star_Wars_Logo.svg/320px-Star_Wars_Logo.svg.png" alt="Star Wiki Logo" class="login-logo">
                 <h2>Bem-vindo de volta!</h2>
             </div>
             <form class="login-form" id="loginForm">
@@ -153,6 +153,40 @@
                 <a href="#" class="forgot-password">Esqueceu sua senha?</a>
                 <button type="submit" class="login-submit">Entrar</button>
                 <p class="register-link">Não tem uma conta? <a href="#">Registre-se</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Adicionar Item -->
+    <div class="add-modal" id="addModal">
+        <div class="add-container">
+            <button class="close-modal" id="closeAddModal">×</button>
+            <div class="add-header">
+                <h2>Adicionar Novo Item</h2>
+                <p class="add-category-name" id="addCategoryName"></p>
+            </div>
+            <form class="add-form" id="addForm">
+                <div class="form-group">
+                    <label>NOME *</label>
+                    <input type="text" id="addName" required placeholder="Ex: Lightsaber de Luke">
+                </div>
+                <div class="form-group">
+                    <label>TIPO *</label>
+                    <input type="text" id="addType" required placeholder="Ex: Sabre de Luz Azul">
+                </div>
+                <div class="form-group">
+                    <label>DESCRIÇÃO *</label>
+                    <textarea id="addDescription" required placeholder="Descreva o item..." rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>URL DA IMAGEM *</label>
+                    <input type="url" id="addImage" required placeholder="https://exemplo.com/imagem.jpg">
+                </div>
+                
+                <!-- Campos dinâmicos baseados na categoria -->
+                <div id="dynamicFields"></div>
+                
+                <button type="submit" class="add-submit">Adicionar Item</button>
             </form>
         </div>
     </div>

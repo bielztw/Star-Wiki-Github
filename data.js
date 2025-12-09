@@ -10,7 +10,9 @@ const starWarsData = {
             owner: "Luke Skywalker",
             color: "Azul",
             crystal: "Cristal Kyber",
-            origin: "Construído por Anakin Skywalker"
+            origin: "Construído por Anakin Skywalker",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         },
         {
             id: 2,
@@ -21,7 +23,9 @@ const starWarsData = {
             owner: "Darth Vader",
             color: "Vermelho",
             crystal: "Cristal Kyber Corrompido",
-            origin: "Construído após a queda ao Lado Sombrio"
+            origin: "Construído após a queda ao Lado Sombrio",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         },
         {
             id: 3,
@@ -32,7 +36,9 @@ const starWarsData = {
             owner: "Mace Windu",
             color: "Roxo",
             crystal: "Cristal Kyber Raro",
-            origin: "Construído por Mace Windu"
+            origin: "Construído por Mace Windu",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         },
         {
             id: 4,
@@ -43,7 +49,9 @@ const starWarsData = {
             owner: "Yoda",
             color: "Verde",
             crystal: "Cristal Kyber",
-            origin: "Construído por Yoda"
+            origin: "Construído por Yoda",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         },
         {
             id: 5,
@@ -54,7 +62,9 @@ const starWarsData = {
             owner: "Obi-Wan Kenobi",
             color: "Azul",
             crystal: "Cristal Kyber",
-            origin: "Construído por Obi-Wan"
+            origin: "Construído por Obi-Wan",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         },
         {
             id: 6,
@@ -65,7 +75,9 @@ const starWarsData = {
             owner: "Rey Skywalker",
             color: "Amarelo",
             crystal: "Cristal Kyber",
-            origin: "Construído por Rey"
+            origin: "Construído por Rey",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         },
         {
             id: 7,
@@ -76,7 +88,9 @@ const starWarsData = {
             owner: "Kylo Ren",
             color: "Vermelho",
             crystal: "Cristal Kyber Rachado",
-            origin: "Construído por Kylo Ren"
+            origin: "Construído por Kylo Ren",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         },
         {
             id: 8,
@@ -87,7 +101,9 @@ const starWarsData = {
             owner: "Ahsoka Tano",
             color: "Branco",
             crystal: "Cristais Kyber Purificados",
-            origin: "Construídos por Ahsoka"
+            origin: "Construídos por Ahsoka",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         },
         {
             id: 9,
@@ -98,7 +114,9 @@ const starWarsData = {
             owner: "Darth Maul",
             color: "Vermelho",
             crystal: "Cristais Kyber Sintéticos",
-            origin: "Construído por Darth Maul"
+            origin: "Construído por Darth Maul",
+            addedBy: "system",
+            addedAt: new Date().toISOString()
         }
     ],
     
@@ -458,7 +476,7 @@ const starWarsData = {
             name: "Naboo",
             type: "Planeta Temperado",
             description: "Belo planeta natal da Rainha Amidala, conhecido por suas cidades elegantes e paisagens exuberantes.",
-            image: "/img/naboo.png",
+            image: "/img/Naboo.png",
             climate: "Temperado",
             terrain: "Planícies, Pântanos, Oceanos",
             population: "4.5 bilhões",

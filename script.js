@@ -69,18 +69,28 @@ if (document.getElementById('indicators')) {
 // Renderizar Cards
 function renderCards(category, containerId, limit = 9) {
     const container = document.getElementById(containerId);
-    if (!container) return;
+    if (!container) {
+        console.warn(`Container ${containerId} não encontrado`);
+        return;
+    }
     
-    const items = getData(category).slice(0, limit);
+    console.log(`Renderizando cards para categoria: ${category}`);
+    const items = getData(category);
+    console.log(`Total de items encontrados: ${items.length}`, items);
     
-    items.forEach(item => {
+    const itemsToShow = items.slice(0, limit);
+    console.log(`Items a serem mostrados: ${itemsToShow.length}`);
+    
+    itemsToShow.forEach((item, index) => {
+        console.log(`Renderizando card ${index + 1}:`, item.name);
         const card = document.createElement('div');
         card.classList.add('card');
         card.innerHTML = `
-            <img src="${item.image}" alt="${item.name}">
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/220x300?text=Sem+Imagem'">
             <div class="card-content">
                 <h4>${item.name}</h4>
                 <p>${item.type}</p>
+                ${item.addedBy && item.addedBy !== 'system' ? `<p style="color: #ffee10; font-size: 0.8rem; margin-top: 0.5rem;">Por: ${item.addedBy}</p>` : ''}
             </div>
         `;
         card.addEventListener('click', () => {
@@ -88,6 +98,21 @@ function renderCards(category, containerId, limit = 9) {
         });
         container.appendChild(card);
     });
+    
+    // Adicionar card de "Adicionar Novo"
+    const addCard = document.createElement('div');
+    addCard.classList.add('add-card');
+    addCard.innerHTML = `
+        <div class="add-card-icon">+</div>
+        <div class="add-card-text">Adicionar Novo</div>
+        <div class="add-card-subtitle">Clique para adicionar</div>
+    `;
+    addCard.addEventListener('click', () => {
+        openAddModal(category);
+    });
+    container.appendChild(addCard);
+    
+    console.log(`Renderização completa para ${category}`);
 }
 
 // Renderizar todas as categorias na página inicial
@@ -358,6 +383,19 @@ function renderCategoryPage() {
         });
         container.appendChild(card);
     });
+    
+    // Adicionar card de "Adicionar Novo"
+    const addCard = document.createElement('div');
+    addCard.classList.add('add-card');
+    addCard.innerHTML = `
+        <div class="add-card-icon">+</div>
+        <div class="add-card-text">Adicionar Novo</div>
+        <div class="add-card-subtitle">Clique para adicionar</div>
+    `;
+    addCard.addEventListener('click', () => {
+        openAddModal(category);
+    });
+    container.appendChild(addCard);
 }
 
 // Inicialização baseada na página
@@ -373,44 +411,151 @@ document.addEventListener('DOMContentLoaded', () => {
                path.includes('planetas.html')) {
         renderCategoryPage();
     }
-    
-    // Inicializar modal de login
-    initLoginModal();
 });
 
-// Sistema de Login Modal
-function initLoginModal() {
-    const loginBtn = document.getElementById('loginBtn');
-    const loginModal = document.getElementById('loginModal');
-    const closeModal = document.getElementById('closeModal');
-    const loginForm = document.getElementById('loginForm');
+// Sistema de Adicionar Novos Items
+let currentAddCategory = '';
+
+const categoryFields = {
+    sabres: [
+        { name: 'owner', label: 'Proprietário', placeholder: 'Ex: Luke Skywalker' },
+        { name: 'color', label: 'Cor', placeholder: 'Ex: Azul' },
+        { name: 'crystal', label: 'Cristal', placeholder: 'Ex: Cristal Kyber' },
+        { name: 'origin', label: 'Origem', placeholder: 'Ex: Construído por...' }
+    ],
+    personagens: [
+        { name: 'species', label: 'Espécie', placeholder: 'Ex: Humano' },
+        { name: 'homeworld', label: 'Planeta Natal', placeholder: 'Ex: Tatooine' },
+        { name: 'affiliation', label: 'Afiliação', placeholder: 'Ex: Aliança Rebelde' },
+        { name: 'weapon', label: 'Arma', placeholder: 'Ex: Lightsaber Azul' }
+    ],
+    filmes: [
+        { name: 'director', label: 'Diretor', placeholder: 'Ex: George Lucas' },
+        { name: 'year', label: 'Ano', placeholder: 'Ex: 1977' },
+        { name: 'duration', label: 'Duração', placeholder: 'Ex: 121 min' },
+        { name: 'rating', label: 'Avaliação', placeholder: 'Ex: 9.5/10' }
+    ],
+    naves: [
+        { name: 'class', label: 'Classe', placeholder: 'Ex: Caça Estelar' },
+        { name: 'length', label: 'Comprimento', placeholder: 'Ex: 12.5 metros' },
+        { name: 'crew', label: 'Tripulação', placeholder: 'Ex: 1 + 1 droide' },
+        { name: 'speed', label: 'Velocidade', placeholder: 'Ex: 1050 km/h' }
+    ],
+    planetas: [
+        { name: 'climate', label: 'Clima', placeholder: 'Ex: Temperado' },
+        { name: 'terrain', label: 'Terreno', placeholder: 'Ex: Florestas' },
+        { name: 'population', label: 'População', placeholder: 'Ex: 1 bilhão' },
+        { name: 'system', label: 'Sistema', placeholder: 'Ex: Sistema Solar' }
+    ]
+};
+
+function openAddModal(category) {
+    // Remover verificação de login
+    currentAddCategory = category;
+    const addModal = document.getElementById('addModal');
+    const categoryName = document.getElementById('addCategoryName');
+    const dynamicFields = document.getElementById('dynamicFields');
     
-    if (!loginBtn || !loginModal) return;
+    // Tradução de categorias
+    const categoryNames = {
+        sabres: 'Sabres de Luz',
+        personagens: 'Personagens',
+        filmes: 'Filmes',
+        naves: 'Naves',
+        planetas: 'Planetas'
+    };
     
-    loginBtn.addEventListener('click', () => {
-        loginModal.classList.add('active');
+    categoryName.textContent = categoryNames[category] || category;
+    
+    // Limpar campos anteriores
+    dynamicFields.innerHTML = '';
+    
+    // Adicionar campos específicos da categoria
+    const fields = categoryFields[category] || [];
+    fields.forEach(field => {
+        const formGroup = document.createElement('div');
+        formGroup.classList.add('form-group');
+        formGroup.innerHTML = `
+            <label>${field.label.toUpperCase()} *</label>
+            <input type="text" id="add_${field.name}" required placeholder="${field.placeholder}">
+        `;
+        dynamicFields.appendChild(formGroup);
     });
     
-    closeModal?.addEventListener('click', () => {
-        loginModal.classList.remove('active');
-    });
-    
-    loginModal.addEventListener('click', (e) => {
-        if (e.target === loginModal) {
-            loginModal.classList.remove('active');
-        }
-    });
-    
-    loginForm?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        alert('Login funcional! Em produção, aqui seria feita a autenticação.');
-        loginModal.classList.remove('active');
-    });
-    
-    // Fechar modal com ESC
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && loginModal.classList.contains('active')) {
-            loginModal.classList.remove('active');
-        }
-    });
+    addModal.classList.add('active');
 }
+
+function closeAddModal() {
+    const addModal = document.getElementById('addModal');
+    addModal.classList.remove('active');
+    document.getElementById('addForm').reset();
+    currentAddCategory = '';
+}
+
+// Event listeners para o modal de adicionar
+document.getElementById('closeAddModal')?.addEventListener('click', closeAddModal);
+
+document.getElementById('addModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'addModal') {
+        closeAddModal();
+    }
+});
+
+document.getElementById('addForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    console.log('=== INICIANDO ADIÇÃO DE ITEM ===');
+    
+    // Coletar dados do formulário
+    const itemData = {
+        name: document.getElementById('addName').value,
+        type: document.getElementById('addType').value,
+        description: document.getElementById('addDescription').value,
+        image: document.getElementById('addImage').value
+    };
+    
+    console.log('Dados básicos:', itemData);
+    
+    // Adicionar campos específicos da categoria
+    const fields = categoryFields[currentAddCategory] || [];
+    fields.forEach(field => {
+        const input = document.getElementById(`add_${field.name}`);
+        if (input) {
+            itemData[field.name] = input.value;
+        }
+    });
+    
+    console.log('Categoria:', currentAddCategory);
+    console.log('Dados completos:', itemData);
+    
+    try {
+        // Usar o novo sistema simples
+        const newItem = addCustomItem(currentAddCategory, itemData);
+        console.log('✅ Item adicionado:', newItem);
+        
+        // Verificar se foi salvo
+        const allItems = getData(currentAddCategory);
+        console.log('✅ Total de items agora:', allItems.length);
+        
+        // Feedback visual
+        alert(`✅ ${newItem.name} foi adicionado com sucesso!\n\nO item está disponível para todos!`);
+        
+        // Fechar modal
+        closeAddModal();
+        
+        // Recarregar após pequeno delay
+        setTimeout(() => {
+            console.log('Recarregando página...');
+            window.location.reload();
+        }, 300);
+        
+    } catch (error) {
+        console.error('❌ Erro ao adicionar:', error);
+        alert('❌ Erro ao adicionar item: ' + error.message);
+    }
+    
+    console.log('=== FIM DA ADIÇÃO ===');
+});
+
+// Carregar dados do localStorage ao iniciar
+// Sistema agora usa simple-add.js que gerencia tudo automaticamente
